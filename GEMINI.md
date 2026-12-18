@@ -10,7 +10,7 @@
 |---|---|---|
 | **Platform** | Browser Extension (Chrome + Firefox) | Manifest V3 |
 | **Manifest version** | `"manifest_version": 3` | — |
-| **Extension version** | Tracked in `manifest.json` → `"version"` | Currently `1.3.0` |
+| **Extension version** | Tracked in `manifest.json` → `"version"` | Currently `1.4.0` |
 | **Language** | Vanilla JavaScript (ES6+) | No TypeScript, no transpiler, no bundler |
 | **Markup** | Raw HTML | Single file: `popup.html` |
 | **Styling** | Vanilla CSS | Two scopes: inline `<style>` in `popup.html`, injected `content.css` |
@@ -49,6 +49,10 @@ neptun_tweaks/                   ← Repo root
         ├── version.js           ← Inject version badge in footer
         ├── serverInfoMirror.js  ← Mirror server info + custom login button text
         ├── filterTweaks.js      ← Auto-open filter panel + auto-submit on selection
+        ├── imscSummary.js       ← Per-semester & total IMSc points summary on Queries page
+        ├── invoiceSummary.js    ← Total invoice value summary on Invoices page
+        ├── scholarshipSummary.js ← Per-semester & total scholarship summary on Scholarships page
+        ├── transactionHighlighter.js ← Tag scholarship rows on Transactions page for blue highlighting
         ├── examRegistration.js  ← Auto exam registration with priority queue
         └── subjectRegistration.js ← Auto subject registration via Órarendtervező
 ```
@@ -76,11 +80,15 @@ Scripts are loaded as **content scripts** in the exact order declared in `manife
 5. modules/version.js             ← Defines appendFooterVersion(), startFooterVersionTweaks()
 6. modules/calendarButton.js      ← Defines injectCalendarButton()
 7. modules/serverInfoMirror.js     ← Defines startServerInfoMirror(), startLoginButtonTweaks()
-8. modules/filterTweaks.js        ← Defines startQueryTweaks()
-9. modules/examRegistration.js    ← Defines startAutoExamRegistration()
-10. modules/subjectRegistration.js ← Defines startAutoSubjectRegistration()
-11. modules/darkMode.js           ← Defines startDarkMode()
-12. main.js                       ← Orchestrator — calls all of the above
+8. modules/filterTweaks.js           ← Defines startQueryTweaks()
+9. modules/imscSummary.js            ← Defines startImscSummary()
+10. modules/invoiceSummary.js        ← Defines startInvoiceSummary()
+11. modules/scholarshipSummary.js    ← Defines startScholarshipSummary()
+12. modules/transactionHighlighter.js ← Defines startTransactionHighlighter()
+13. modules/examRegistration.js      ← Defines startAutoExamRegistration()
+14. modules/subjectRegistration.js   ← Defines startAutoSubjectRegistration()
+15. modules/darkMode.js              ← Defines startDarkMode()
+16. main.js                          ← Orchestrator — calls all of the above
 ```
 
 **Rule:** `main.js` is always loaded **last**. Module files define functions; `main.js` calls them.
@@ -94,6 +102,10 @@ Scripts are loaded as **content scripts** in the exact order declared in `manife
    - `/login` → server info mirror + dynamic login button text (`startLoginButtonTweaks`)
    - `/exams` → auto exam registration
    - `/subjects/registration` → auto subject registration via Órarendtervező
+   - `/informations/queries` → IMSc points per-semester summary
+   - `/finances/invoices` → total invoice amount summary
+   - `/finances/overview/scholarships` → total & per-semester scholarship summary
+   - `/finances/overview/transactions` → scholarship row tagging for blue highlight
    - Global (all pages) → dark mode, list expander, footer version, filter tweaks
 
 2. **SPA Navigation Watchdog** — Detects URL changes via:
@@ -167,6 +179,9 @@ const NEPTUN_TWEAKS_DEFAULTS = {
     listExpandLimit: 100,      // 50 | 100 | 250 | 500
     featureServerInfo: true,
     featureAutoFilter: true,
+    featureImscSummary: true,
+    featureInvoiceSummary: true,
+    featureScholarshipSummary: true,
     featureAutoExam: false,
     autoExamTargets: [],       // Array of "subject||date||type" strings
     featureAutoSubjectRedirect: false,
@@ -219,6 +234,7 @@ Settings changes are propagated in real-time via `chrome.storage.onChanged`. The
 - **Scoped via unique IDs** — `#neptun-tweaks-calendar-btn`, `#neptun-tweaks-footer-v`, etc.
 - **Body class toggles** — Features that affect broad layout use body/html classes:
   - `body.neptun-tweaks-custom-bg` — active when custom background is set
+  - `body.neptun-tweaks-light-bg` — active when solid custom background color is light (switches greeting text to dark)
   - `html.neptun-tweaks-dark-mode` — active when dark mode is on
   - `html.neptun-tweaks-site-main` / `html.neptun-tweaks-site-unipoll` — site discrimination for dark mode
 - **`!important` usage** — Used **only** in dark mode rules to override Angular Material's inline styles and deep shadow DOM. Never use `!important` for normal feature styling.

@@ -37,6 +37,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const listLimitRow = document.getElementById('listLimitRow');
     const serverInfoToggle = document.getElementById('serverInfoToggle');
     const autoFilterToggle = document.getElementById('autoFilterToggle');
+    const imscSummaryToggle = document.getElementById('imscSummaryToggle');
+    const invoiceSummaryToggle = document.getElementById('invoiceSummaryToggle');
+    const scholarshipSummaryToggle = document.getElementById('scholarshipSummaryToggle');
     const autoExamToggle = document.getElementById('autoExamToggle');
     const autoSubjectRedirectToggle = document.getElementById('autoSubjectRedirectToggle');
     const autoSubjectToggle = document.getElementById('autoSubjectToggle');
@@ -77,6 +80,9 @@ document.addEventListener('DOMContentLoaded', () => {
         listExpandLimit.value = settings.listExpandLimit;
         serverInfoToggle.checked = settings.featureServerInfo;
         autoFilterToggle.checked = settings.featureAutoFilter;
+        imscSummaryToggle.checked = settings.featureImscSummary;
+        invoiceSummaryToggle.checked = settings.featureInvoiceSummary;
+        scholarshipSummaryToggle.checked = settings.featureScholarshipSummary;
         autoExamToggle.checked = settings.featureAutoExam;
         autoSubjectRedirectToggle.checked = settings.featureAutoSubjectRedirect;
         autoSubjectToggle.checked = settings.featureAutoSubject;
@@ -220,6 +226,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     autoFilterToggle.addEventListener('change', () => {
         chrome.storage.local.set({ featureAutoFilter: autoFilterToggle.checked });
+    });
+
+    imscSummaryToggle.addEventListener('change', () => {
+        chrome.storage.local.set({ featureImscSummary: imscSummaryToggle.checked });
+    });
+
+    invoiceSummaryToggle.addEventListener('change', () => {
+        chrome.storage.local.set({ featureInvoiceSummary: invoiceSummaryToggle.checked });
+    });
+
+    scholarshipSummaryToggle.addEventListener('change', () => {
+        chrome.storage.local.set({ featureScholarshipSummary: scholarshipSummaryToggle.checked });
     });
 
     autoExamToggle.addEventListener('change', () => {

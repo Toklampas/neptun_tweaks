@@ -542,11 +542,23 @@
       <div class="row-divider"></div>
 
       <div class="toggle-row">
-        <label for="autoFilterToggle"
-          title="Automatikusan megnyitja a szűrőpanelt és elküldi a lekérdezést a sablon kiválasztása után.">Lekérdezések
-          automatikus küldése</label>
+        <label for="invoiceSummaryToggle"
+          title="A Számlák oldalon összegzi az összes megjelenített számla értékét a táblázat felett.">Számlák
+          összegzése</label>
         <label class="switch">
-          <input type="checkbox" id="autoFilterToggle">
+          <input type="checkbox" id="invoiceSummaryToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row-divider"></div>
+
+      <div class="toggle-row">
+        <label for="scholarshipSummaryToggle"
+          title="Az Ösztöndíjak oldalon összegzi a megszerzett ösztöndíjakat összesen és félévenként is.">Ösztöndíjak
+          összegzése</label>
+        <label class="switch">
+          <input type="checkbox" id="scholarshipSummaryToggle">
           <span class="slider"></span>
         </label>
       </div>
@@ -559,6 +571,33 @@
           bejelentkezésnél</label>
         <label class="switch">
           <input type="checkbox" id="serverInfoToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 4. Lekérdezések -->
+    <div class="section-card">
+      <div class="section-header">Lekérdezések</div>
+
+      <div class="toggle-row">
+        <label for="autoFilterToggle"
+          title="Automatikusan megnyitja a szűrőpanelt és elküldi a lekérdezést a sablon kiválasztása után.">Lekérdezések
+          automatikus küldése</label>
+        <label class="switch">
+          <input type="checkbox" id="autoFilterToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row-divider"></div>
+
+      <div class="toggle-row">
+        <label for="imscSummaryToggle"
+          title="Az IMSc pontjaim lekérdezésnél félévenként összesíti a megszerzett IMSc pontokat az oldal tetején.">IMSc
+          pontok összesítése</label>
+        <label class="switch">
+          <input type="checkbox" id="imscSummaryToggle">
           <span class="slider"></span>
         </label>
       </div>

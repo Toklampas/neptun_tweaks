@@ -39,13 +39,9 @@ function startAutoExamRegistration(settings) {
             const theadRow = table.querySelector('thead tr');
             if (theadRow && !theadRow.querySelector('.neptun-tweaks-target-th')) {
                 const th = document.createElement('th');
-                th.className = 'neptun-tweaks-target-th mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell';
+                th.className = 'neptun-tweaks-target-th mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell sticky-header-desktop table-data-header';
                 th.textContent = 'Auto';
-                th.title = 'Select an exam for auto-registration';
-                th.style.textAlign = 'center';
-                th.style.fontWeight = 'bold';
-                th.style.color = '#0056b3';
-                th.style.padding = '0 10px';
+                th.title = 'Vizsga megjelölése automatikus felvételhez';
 
                 // Prepend as the first column
                 theadRow.insertBefore(th, theadRow.firstChild);
@@ -112,20 +108,11 @@ function startAutoExamRegistration(settings) {
 
                 // 4. Inject Checkbox Column
                 const td = document.createElement('td');
-                td.className = 'neptun-tweaks-target-td mat-mdc-cell mdc-data-table__cell cdk-cell';
-                td.style.textAlign = 'center';
-                td.style.verticalAlign = 'middle';
-                td.style.padding = '0 10px';
+                td.className = 'neptun-tweaks-target-td mat-mdc-cell mdc-data-table__cell cdk-cell table-data-cell';
 
                 const cb = document.createElement('input');
                 cb.type = 'checkbox';
-                cb.style.cursor = 'pointer';
-                cb.style.width = '18px';
-                cb.style.height = '18px';
-                cb.style.margin = '0';
-                cb.style.position = 'relative';
-                cb.style.zIndex = '100';
-                cb.style.pointerEvents = 'auto';
+                cb.className = 'neptun-tweaks-target-cb';
 
                 if (targets.includes(targetKey)) {
                     cb.checked = true;
