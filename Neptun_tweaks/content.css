@@ -9,12 +9,13 @@
     border: none;
     background-color: #213055;
     color: #ffffff;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 44px;
-    padding: 0 16px;
-    border-radius: 4px;
+    height: 48px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-family: inherit;
     transition: filter 0.2s ease;
 }
 
@@ -25,14 +26,16 @@
 #neptun-tweaks-calendar-btn .neptun-button_body {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    font-size: 14px;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1;
 }
 
 #neptun-tweaks-calendar-btn .menu__item__icon {
-    font-size: 18px;
-    margin-right: 2px;
+    font-size: 20px;
+    line-height: 1;
+    margin-right: 0;
 }
 
 /* ============================================
@@ -107,12 +110,348 @@ button.login-button .neptun-button__label {
 }
 
 /* ============================================
+   IMSc Points Summary (Queries Page)
+   ============================================ */
+#neptun-tweaks-imsc-summary {
+    background-color: #ffffff;
+    border: 1px solid #dce3f0;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0 16px 0;
+    box-shadow: 0 2px 6px rgba(33, 48, 85, 0.06);
+}
+
+#neptun-tweaks-imsc-summary .neptun-tweaks-imsc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e6ebf5;
+}
+
+#neptun-tweaks-imsc-summary .neptun-tweaks-imsc-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #213055;
+}
+
+#neptun-tweaks-imsc-summary .neptun-tweaks-imsc-total {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0943d9;
+    background-color: #eef3ff;
+    border: 1px solid #cddcff;
+    border-radius: 999px;
+    padding: 3px 12px;
+}
+
+#neptun-tweaks-imsc-summary .neptun-tweaks-imsc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#neptun-tweaks-imsc-summary .neptun-tweaks-imsc-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background-color: #f4f6fb;
+    border: 1px solid #e2e8f5;
+    border-radius: 6px;
+    padding: 8px 14px;
+    min-width: 112px;
+}
+
+#neptun-tweaks-imsc-summary .neptun-tweaks-imsc-semester {
+    font-size: 12px;
+    font-weight: 600;
+    color: #52607a;
+}
+
+#neptun-tweaks-imsc-summary .neptun-tweaks-imsc-points {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0943d9;
+}
+
+#neptun-tweaks-imsc-summary .neptun-tweaks-imsc-warning {
+    margin-top: 10px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background-color: #fdf0e4;
+    border: 1px solid #f2cba2;
+    color: #8a4b08;
+}
+
+/* ============================================
+   Invoices Summary (Finances -> Invoices Page)
+   ============================================ */
+#neptun-tweaks-invoice-summary {
+    background-color: #ffffff;
+    border: 1px solid #dce3f0;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0 16px 0;
+    box-shadow: 0 2px 6px rgba(33, 48, 85, 0.06);
+}
+
+#neptun-tweaks-invoice-summary .neptun-tweaks-invoice-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#neptun-tweaks-invoice-summary .neptun-tweaks-invoice-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#neptun-tweaks-invoice-summary .neptun-tweaks-invoice-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #213055;
+}
+
+#neptun-tweaks-invoice-summary .neptun-tweaks-invoice-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: #52607a;
+    background-color: #f4f6fb;
+    border: 1px solid #e2e8f5;
+    border-radius: 999px;
+    padding: 2px 10px;
+}
+
+#neptun-tweaks-invoice-summary .neptun-tweaks-invoice-totals {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#neptun-tweaks-invoice-summary .neptun-tweaks-invoice-total {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0943d9;
+    background-color: #eef3ff;
+    border: 1px solid #cddcff;
+    border-radius: 999px;
+    padding: 4px 14px;
+}
+
+#neptun-tweaks-invoice-summary .neptun-tweaks-invoice-warning {
+    margin-top: 10px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background-color: #fdf0e4;
+    border: 1px solid #f2cba2;
+    color: #8a4b08;
+}
+
+/* ============================================
+   Scholarships Summary (Finances -> Scholarships Page)
+   ============================================ */
+#neptun-tweaks-scholarship-summary {
+    background-color: #ffffff;
+    border: 1px solid #dce3f0;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0 16px 0;
+    box-shadow: 0 2px 6px rgba(33, 48, 85, 0.06);
+}
+
+#neptun-tweaks-scholarship-summary .neptun-tweaks-scholarship-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e6ebf5;
+}
+
+#neptun-tweaks-scholarship-summary .neptun-tweaks-scholarship-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#neptun-tweaks-scholarship-summary .neptun-tweaks-scholarship-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #213055;
+}
+
+#neptun-tweaks-scholarship-summary .neptun-tweaks-scholarship-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: #52607a;
+    background-color: #f4f6fb;
+    border: 1px solid #e2e8f5;
+    border-radius: 999px;
+    padding: 2px 10px;
+}
+
+#neptun-tweaks-scholarship-summary .neptun-tweaks-scholarship-totals {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#neptun-tweaks-scholarship-summary .neptun-tweaks-scholarship-total {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0943d9;
+    background-color: #eef3ff;
+    border: 1px solid #cddcff;
+    border-radius: 999px;
+    padding: 3px 13px;
+}
+
+#neptun-tweaks-scholarship-summary .neptun-tweaks-scholarship-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#neptun-tweaks-scholarship-summary .neptun-tweaks-scholarship-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background-color: #f4f6fb;
+    border: 1px solid #e2e8f5;
+    border-radius: 6px;
+    padding: 8px 14px;
+    min-width: 126px;
+}
+
+#neptun-tweaks-scholarship-summary .neptun-tweaks-scholarship-semester {
+    font-size: 12px;
+    font-weight: 600;
+    color: #52607a;
+}
+
+#neptun-tweaks-scholarship-summary .neptun-tweaks-scholarship-amount {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0943d9;
+}
+
+#neptun-tweaks-scholarship-summary .neptun-tweaks-scholarship-warning {
+    margin-top: 10px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background-color: #fdf0e4;
+    border: 1px solid #f2cba2;
+    color: #8a4b08;
+}
+
+/* ============================================
+   Exam Registration Auto Column
+   ============================================ */
+th.neptun-tweaks-target-th.mat-mdc-header-cell {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #ffffff;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 16px;
+    font-weight: 800;
+    color: #222222;
+    padding: 20px 12px;
+    width: 64px;
+    border-bottom: none;
+}
+
+td.neptun-tweaks-target-td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 12px;
+    width: 64px;
+    border-bottom: none;
+}
+
+.neptun-tweaks-target-cb {
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+    pointer-events: auto;
+    accent-color: #0943d9;
+    vertical-align: middle;
+}
+
+/* Soft green highlight for registered ("Felvéve") / completed ("Teljesített") exam rows
+   and confirmed transactions (inverts cleanly to subtle dark emerald in dark mode) */
+neptun-data-table[test-id="exam-subject-table"] tr.table-row.secondary,
+neptun-data-table[test-id="exam-taken-list-table"] tr.table-row.secondary,
+neptun-previous-transactions tr.table-row.secondary,
+neptun-scholarships tr.table-row.secondary,
+neptun-registered-subjects tr.table-row.secondary {
+    background-color: #e2f5ec;
+}
+
+neptun-data-table[test-id="exam-subject-table"] tr.table-row.secondary:hover,
+neptun-data-table[test-id="exam-taken-list-table"] tr.table-row.secondary:hover,
+neptun-previous-transactions tr.table-row.secondary:hover,
+neptun-scholarships tr.table-row.secondary:hover,
+neptun-registered-subjects tr.table-row.secondary:hover {
+    background-color: #d6efe3;
+}
+
+/* Soft red highlight for failed ("Nem teljesített") exam rows and invalid transactions
+   (inverts cleanly to subtle dark crimson in dark mode) */
+neptun-data-table[test-id="exam-taken-list-table"] tr.table-row.error,
+neptun-previous-transactions tr.table-row.error {
+    background-color: #fae8e8;
+}
+
+neptun-data-table[test-id="exam-taken-list-table"] tr.table-row.error:hover,
+neptun-previous-transactions tr.table-row.error:hover {
+    background-color: #f5dcdc;
+}
+
+/* Soft blue highlight + left bar for scholarship rows on Transactions page */
+neptun-previous-transactions tr.table-row.neptun-tweaks-scholarship-row {
+    background-color: #e4eefb;
+    border-left: 4px solid #2b6cb0;
+}
+
+neptun-previous-transactions tr.table-row.neptun-tweaks-scholarship-row:hover {
+    background-color: #d7e6f9;
+}
+
+/* ============================================
    Custom Background Active State
    Uses a body class toggled by headerImage.js
    ============================================ */
 body.neptun-tweaks-custom-bg h3.header__title {
-    color: white;
-    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+body.neptun-tweaks-custom-bg.neptun-tweaks-light-bg h3.header__title {
+    color: #111827;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
 }
 
 /* ============================================
@@ -155,7 +494,8 @@ html.neptun-tweaks-dark-mode div.primary-bg-wrapper .module-base-data {
 /* Prevent images inside the wrapper from being double-un-inverted! */
 html.neptun-tweaks-dark-mode div.primary-bg-wrapper img,
 html.neptun-tweaks-dark-mode .wrapper img,
-html.neptun-tweaks-dark-mode .dialog_header img {
+html.neptun-tweaks-dark-mode .dialog_header img,
+html.neptun-tweaks-dark-mode .message__avatar img {
     filter: none !important;
 }
 
@@ -191,16 +531,19 @@ html.neptun-tweaks-dark-mode #neptun-tweaks-calendar-btn {
  * We will add specific classes here based on what you want to exclude!
  */
 html.neptun-tweaks-dark-mode .push-notifications__header,
-html.neptun-tweaks-dark-mode neptun-notification-bar,
+html.neptun-tweaks-dark-mode neptun-notification-bar:not(.notification-bar--background-elements),
 html.neptun-tweaks-dark-mode #menu-btn,
 html.neptun-tweaks-dark-mode .submenu,
 html.neptun-tweaks-dark-mode.neptun-tweaks-site-main footer,
 html.neptun-tweaks-dark-mode.neptun-tweaks-site-unipoll footer,
 html.neptun-tweaks-dark-mode .wrapper,
 html.neptun-tweaks-dark-mode .monogram-bg,
+html.neptun-tweaks-dark-mode .message__avatar,
 html.neptun-tweaks-dark-mode .tab.selected .tab-button,
-html.neptun-tweaks-dark-mode .flat.primary,
-html.neptun-tweaks-dark-mode .flat.tertiary,
+html.neptun-tweaks-dark-mode .flat.primary:not(:disabled),
+html.neptun-tweaks-dark-mode .flat.tertiary:not(:disabled),
+html.neptun-tweaks-dark-mode button.apply-button,
+html.neptun-tweaks-dark-mode button.error.link,
 html.neptun-tweaks-dark-mode [class*="neptun-icon-circle--"],
 html.neptun-tweaks-dark-mode .cdk-overlay-backdrop,
 html.neptun-tweaks-dark-mode mat-dialog-actions,
@@ -208,13 +551,20 @@ html.neptun-tweaks-dark-mode .mat-mdc-dialog-actions,
 html.neptun-tweaks-dark-mode neptun-table-actions-bar,
 html.neptun-tweaks-dark-mode .timetable-planner__container,
 html.neptun-tweaks-dark-mode .mat-mdc-checkbox-checked .mdc-checkbox__background,
-html.neptun-tweaks-dark-mode .mat-mdc-unelevated-button.mat-primary,
-html.neptun-tweaks-dark-mode .mat-mdc-raised-button.mat-primary {
+html.neptun-tweaks-dark-mode .mat-mdc-unelevated-button.mat-primary:not(:disabled),
+html.neptun-tweaks-dark-mode .mat-mdc-raised-button.mat-primary:not(:disabled),
+html.neptun-tweaks-dark-mode neptun-date-selector .selected-day,
+html.neptun-tweaks-dark-mode #room-schedule-legend-toggle {
     filter: invert(1) hue-rotate(180deg) !important;
 }
 
-/* Prevent double un-inversion for buttons inside the dialog and table actions bars */
+/* Prevent double un-inversion for buttons inside footers, dialogs, and table actions bars */
 html.neptun-tweaks-dark-mode .wrapper footer,
+html.neptun-tweaks-dark-mode neptun-date-selector .wrapper,
+html.neptun-tweaks-dark-mode footer .flat.primary:not(:disabled),
+html.neptun-tweaks-dark-mode footer .flat.tertiary:not(:disabled),
+html.neptun-tweaks-dark-mode footer .mat-mdc-unelevated-button.mat-primary:not(:disabled),
+html.neptun-tweaks-dark-mode footer .mat-mdc-raised-button.mat-primary:not(:disabled),
 html.neptun-tweaks-dark-mode mat-dialog-actions .flat.primary,
 html.neptun-tweaks-dark-mode mat-dialog-actions .flat.tertiary,
 html.neptun-tweaks-dark-mode mat-dialog-actions .mat-mdc-unelevated-button.mat-primary,
@@ -242,19 +592,24 @@ html.neptun-tweaks-dark-mode tr.mat-mdc-row.row-selected {
 }
 
 /* Table Status Bars (Left edge colors) */
-html.neptun-tweaks-dark-mode .mat-mdc-table td.mat-mdc-cell:first-child {
+html.neptun-tweaks-dark-mode .mat-mdc-table td.mat-mdc-cell:first-child:not(.neptun-tweaks-target-td) {
     filter: invert(1) hue-rotate(180deg) !important;
     background-color: transparent !important;
     border-bottom: 1px solid #dddddd !important;
     /* Inverts to dark mode grid line color */
 }
 
-html.neptun-tweaks-dark-mode .mat-mdc-table td.mat-mdc-cell:first-child>* {
+html.neptun-tweaks-dark-mode .mat-mdc-table td.mat-mdc-cell:first-child:not(.neptun-tweaks-target-td)>* {
     filter: invert(1) hue-rotate(180deg) !important;
 }
 
-/* Protect the custom background wrapper from background overrides */
-html.neptun-tweaks-dark-mode div.primary-bg-wrapper {
+/* Keep checked Auto exam checkbox in crisp Neptun blue in dark mode */
+html.neptun-tweaks-dark-mode .neptun-tweaks-target-cb:checked {
+    filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Protect the custom image background wrapper from background overrides (allow solid color mode) */
+html.neptun-tweaks-dark-mode div.primary-bg-wrapper:not([data-bg-type="color"]) {
     background-color: transparent !important;
 }
 
@@ -268,9 +623,19 @@ html.neptun-tweaks-dark-mode .mat-mdc-menu-panel,
 html.neptun-tweaks-dark-mode .mat-mdc-select-panel,
 html.neptun-tweaks-dark-mode .module-selection,
 html.neptun-tweaks-dark-mode .module-base-data,
-html.neptun-tweaks-dark-mode .push-notifications {
+html.neptun-tweaks-dark-mode div.push-notifications,
+html.neptun-tweaks-dark-mode #neptun-tweaks-imsc-summary,
+html.neptun-tweaks-dark-mode #neptun-tweaks-invoice-summary,
+html.neptun-tweaks-dark-mode #neptun-tweaks-scholarship-summary {
     box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.06), 0px 0px 0px 2px rgba(0, 0, 0, 0.05) !important;
     /* Inverts to a very faint 6% white ambient shadow and 5% white outline */
+}
+
+/* Replace blurry inverted white glow under the top header with a clean hairline divider */
+html.neptun-tweaks-dark-mode header {
+    box-shadow: none !important;
+    border-bottom: 1px solid #e0e4ec !important;
+    /* Inverts to a crisp, subtle dark hairline divider */
 }
 
 /* Add a crisp white ring around Unipoll navigation dots so they stand out */
@@ -289,4 +654,42 @@ html.neptun-tweaks-dark-mode .message-header__title {
 html.neptun-tweaks-dark-mode neptun-messages .wrapper,
 html.neptun-tweaks-dark-mode .message-container .wrapper {
     border-color: #000000 !important;
+}
+
+/* Dark bluish backdrop for login-task screens (e.g. unread notifications) */
+html.neptun-tweaks-dark-mode neptun-login-task {
+    background-color: #e7ecf7 !important;
+    /* Inverts to a deeper dark navy-blue */
+}
+
+/* Soften table-row status bars in dark mode */
+html.neptun-tweaks-dark-mode tr.table-row.black {
+    border-left-color: #a8b2c1 !important;
+    /* Inverts to a subtle cool slate-grey */
+}
+
+html.neptun-tweaks-dark-mode tr.table-row.secondary {
+    border-left-color: #82e4c2 !important;
+    /* Inverts to a deeper, calmer emerald green */
+}
+
+html.neptun-tweaks-dark-mode tr.table-row.error {
+    border-left-color: #e66868 !important;
+    /* Inverts to a rich, deeper crimson red instead of pale salmon-pink */
+}
+
+html.neptun-tweaks-dark-mode tr.table-row.neptun-tweaks-scholarship-row {
+    border-left-color: #8ab4f8 !important;
+    /* Inverts to a calm, rich Neptun blue */
+}
+
+/* Slightly brighter, richer red for Leadás / error link buttons in dark mode */
+html.neptun-tweaks-dark-mode button.error.link,
+html.neptun-tweaks-dark-mode button.error.link .neptun-button__label {
+    color: #e5484d !important;
+}
+
+/* Re-invert callout boxes inside un-inverted wrappers (e.g. disabled reply warning in messages) */
+html.neptun-tweaks-dark-mode .wrapper neptun-callout-box {
+    filter: invert(1) hue-rotate(180deg) !important;
 }
